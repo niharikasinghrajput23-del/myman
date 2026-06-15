@@ -1,0 +1,1019 @@
+/* ============================================================
+   ROMANTIC SURPRISE WEBSITE — style.css
+   Palette: #1a0010 bg | #ff2d6b primary | #ffd700 gold | #fff0f5 blush
+   ============================================================ */
+
+/* ===== RESET & ROOT ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #1a0010;
+  --bg2:      #2b001d;
+  --primary:  #ff2d6b;
+  --pink-lt:  #ff6fa8;
+  --gold:     #ffd700;
+  --gold-lt:  #ffe566;
+  --blush:    #fff0f5;
+  --white:    #ffffff;
+  --glass:    rgba(255,255,255,0.08);
+  --glass-b:  rgba(255,255,255,0.15);
+  --shadow:   0 8px 32px rgba(255,45,107,0.25);
+  --radius:   20px;
+  --font-h:   'Playfair Display', serif;
+  --font-b:   'Lato', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--blush);
+  font-family: var(--font-b);
+  overflow: hidden;
+  height: 100dvh;
+  width: 100%;
+}
+
+/* ===== PARTICLE CANVAS (ambient) ===== */
+#particleCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== MUSIC PLAYER ===== */
+#musicPlayer {
+  position: fixed;
+  top: 16px; right: 16px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-b);
+  border-radius: 40px;
+  padding: 8px 14px;
+}
+
+#musicToggle {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform .2s;
+}
+#musicToggle:hover { transform: scale(1.2); }
+
+#volumeSlider {
+  width: 60px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* ===== PAGE SYSTEM ===== */
+.page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s ease, transform .6s ease;
+  transform: translateY(30px);
+  z-index: 10;
+  padding: 80px 16px 24px;
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateY(0);
+}
+
+.page.exit {
+  opacity: 0;
+  transform: translateY(-30px);
+}
+
+/* ===== UTILITY ===== */
+.section-wrapper {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.section-center {
+  text-align: center;
+  width: 100%;
+  max-width: 520px;
+}
+
+.section-title {
+  font-family: var(--font-h);
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  color: var(--gold);
+  margin-bottom: .5rem;
+  text-shadow: 0 0 20px rgba(255,215,0,.3);
+}
+
+.section-sub {
+  color: var(--pink-lt);
+  font-size: .95rem;
+  margin-bottom: 1.5rem;
+  opacity: .85;
+}
+
+.section-label {
+  font-family: var(--font-h);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--pink-lt);
+  margin-bottom: 1.2rem;
+}
+
+.hidden { display: none !important; }
+
+/* ===== BUTTONS ===== */
+.cta-btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, var(--primary) 0%, #c2006f 100%);
+  color: var(--white);
+  font-family: var(--font-b);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255,45,107,.4);
+  transition: transform .2s, box-shadow .2s;
+}
+.cta-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 30px rgba(255,45,107,.55); }
+.cta-btn:active { transform: scale(.97); }
+
+.glow-btn {
+  animation: btnPulse 2.5s ease-in-out infinite;
+}
+@keyframes btnPulse {
+  0%,100% { box-shadow: 0 4px 20px rgba(255,45,107,.4); }
+  50%      { box-shadow: 0 4px 40px rgba(255,45,107,.8), 0 0 60px rgba(255,45,107,.3); }
+}
+
+.outline-btn {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  box-shadow: none;
+}
+.outline-btn:hover { background: var(--primary); color: var(--white); }
+
+/* ===== GLASS CARD ===== */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-b);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+/* ============================================================
+   SECTION 1 — WELCOME
+   ============================================================ */
+#welcomeScreen {
+  background: radial-gradient(ellipse at center, #3d0026 0%, var(--bg) 70%);
+}
+
+.welcome-content { text-align: center; }
+
+.heart-logo {
+  font-size: 4rem;
+  animation: heartBeat 1.5s ease-in-out infinite;
+  display: block;
+  margin-bottom: 1rem;
+}
+@keyframes heartBeat {
+  0%,100% { transform: scale(1); }
+  14%      { transform: scale(1.15); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.08); }
+  70%      { transform: scale(1); }
+}
+
+.welcome-title {
+  font-family: var(--font-h);
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(255,215,0,.5);
+  margin-bottom: .6rem;
+}
+
+.welcome-subtitle {
+  font-size: 1.1rem;
+  color: var(--pink-lt);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  opacity: .9;
+}
+
+/* ============================================================
+   SECTION 2 — ENVELOPE
+   ============================================================ */
+#envelopeSection { background: radial-gradient(ellipse at center, #2b0018 0%, var(--bg) 70%); }
+
+#envelope {
+  position: relative;
+  width: 260px;
+  height: 180px;
+  cursor: pointer;
+  margin: 0 auto 1rem;
+  perspective: 600px;
+  transition: transform .3s;
+}
+#envelope:hover { transform: scale(1.04); }
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #c2006f 0%, #7a0042 100%);
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(255,45,107,.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.envelope-heart { font-size: 3rem; }
+
+.envelope-flap {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(135deg, #e0006b 0%, #a00050 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 90%);
+  border-radius: 8px 8px 0 0;
+  transform-origin: top center;
+  transition: transform .8s cubic-bezier(.4,0,.2,1);
+  z-index: 2;
+}
+
+#envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+#envelope.open {
+  animation: envelopeRise .6s .4s ease forwards;
+}
+@keyframes envelopeRise {
+  to { transform: scale(1.05) translateY(-10px); }
+}
+
+.tap-hint {
+  color: var(--pink-lt);
+  font-size: .9rem;
+  animation: fadeInOut 2s ease-in-out infinite;
+}
+@keyframes fadeInOut { 0%,100%{opacity:.4} 50%{opacity:1} }
+
+/* ============================================================
+   SECTION 3 — LOVE LETTER
+   ============================================================ */
+#loveLetter { background: radial-gradient(ellipse at center, #280015 0%, var(--bg) 70%); }
+
+.letter-paper {
+  max-width: 520px;
+  width: 100%;
+  background: linear-gradient(160deg, rgba(255,240,245,.08) 0%, rgba(255,45,107,.04) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,215,0,.2);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 12px 50px rgba(255,45,107,.2), inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+.letter-header {
+  font-family: var(--font-h);
+  font-size: 1.3rem;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.letter-body {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--blush);
+  min-height: 120px;
+  text-align: left;
+}
+
+.letter-body .cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--primary);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink .7s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.letter-signature {
+  margin-top: 1.5rem;
+  text-align: right;
+  font-family: var(--font-h);
+  font-style: italic;
+  color: var(--pink-lt);
+  font-size: 1rem;
+}
+
+/* ============================================================
+   SECTION 4 — GALLERY
+   ============================================================ */
+.gallery-carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform .5s cubic-bezier(.4,0,.2,1);
+}
+
+.carousel-slide {
+  min-width: 100%;
+  position: relative;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  border-radius: var(--radius);
+}
+
+@media (min-width: 600px) { .carousel-slide img { height: 380px; } }
+
+.slide-caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(26,0,16,.85));
+  color: var(--blush);
+  padding: 1.5rem 1rem .8rem;
+  font-size: .95rem;
+  border-radius: 0 0 var(--radius) var(--radius);
+  font-style: italic;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: .75rem;
+}
+
+.carousel-btn {
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  color: var(--primary);
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background .2s;
+  backdrop-filter: blur(8px);
+}
+.carousel-btn:hover { background: var(--primary); color: var(--white); }
+
+.carousel-dots { display: flex; gap: 6px; }
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--glass-b);
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+.dot.active { background: var(--primary); transform: scale(1.3); }
+
+/* ============================================================
+   SECTION 5 — TIMELINE
+   ============================================================ */
+#timelineSection { align-items: flex-start; }
+
+.timeline {
+  position: relative;
+  padding: 1rem 0;
+  text-align: left;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--primary), var(--gold));
+  transform: translateX(-50%);
+}
+
+@media (max-width: 580px) {
+  .timeline::before { left: 16px; }
+}
+
+.timeline-item {
+  width: 50%;
+  padding: 0 30px 2rem 0;
+  text-align: right;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity .7s, transform .7s;
+}
+.timeline-item.right {
+  align-self: flex-end;
+  margin-left: 50%;
+  padding: 0 0 2rem 30px;
+  text-align: left;
+  transform: translateX(30px);
+}
+.timeline-item.visible { opacity: 1; transform: translateX(0); }
+
+@media (max-width: 580px) {
+  .timeline-item, .timeline-item.right {
+    width: 100%;
+    margin-left: 36px;
+    padding: 0 0 2rem 16px;
+    text-align: left;
+    transform: translateX(20px);
+  }
+}
+
+.timeline-card {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-b);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.4rem;
+  display: inline-block;
+  max-width: 280px;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 580px) { .timeline-card { max-width: 100%; } }
+
+.timeline-date {
+  font-size: .8rem;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: .4rem;
+}
+
+.timeline-card h3 {
+  font-family: var(--font-h);
+  font-size: 1.1rem;
+  color: var(--blush);
+  margin-bottom: .4rem;
+}
+
+.timeline-card p { font-size: .9rem; color: var(--pink-lt); line-height: 1.6; }
+
+/* ============================================================
+   SECTION 6 — REASONS
+   ============================================================ */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  margin-bottom: 1rem;
+}
+
+.reason-card {
+  height: 130px;
+  perspective: 600px;
+  cursor: pointer;
+}
+
+.reason-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.4,0,.2,1);
+  border-radius: 16px;
+}
+
+.reason-card.flipped .reason-inner { transform: rotateY(180deg); }
+
+.reason-front, .reason-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .8rem;
+  font-size: .85rem;
+  text-align: center;
+}
+
+.reason-front {
+  background: linear-gradient(135deg, var(--primary) 0%, #8b0045 100%);
+  font-size: 2rem;
+}
+
+.reason-back {
+  background: linear-gradient(135deg, var(--gold) 0%, #c8890a 100%);
+  color: var(--bg);
+  transform: rotateY(180deg);
+  font-weight: 700;
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   SECTION 7 — LOVE METER
+   ============================================================ */
+.meter-container {
+  width: 100%;
+  max-width: 380px;
+  margin: 1.5rem auto;
+}
+
+.meter-label {
+  font-family: var(--font-h);
+  font-style: italic;
+  color: var(--pink-lt);
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.meter-bar-wrap {
+  height: 26px;
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.meter-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--primary), var(--gold));
+  border-radius: 50px;
+  transition: width 2.5s cubic-bezier(.2,.8,.2,1);
+  box-shadow: 0 0 16px rgba(255,45,107,.6);
+}
+
+.meter-percent {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-family: var(--font-h);
+  color: var(--gold);
+  margin-top: .6rem;
+}
+
+.meter-emoji { font-size: 2.5rem; margin-top: .5rem; }
+
+/* ============================================================
+   SECTION 8 — QUIZ
+   ============================================================ */
+.quiz-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-b);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  max-width: 520px;
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+}
+
+.question-num {
+  font-size: .8rem;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: .8rem;
+}
+
+.question-text {
+  font-family: var(--font-h);
+  font-size: 1.25rem;
+  color: var(--blush);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.quiz-options { display: flex; flex-direction: column; gap: .7rem; }
+
+.quiz-option {
+  padding: 12px 18px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid var(--glass-b);
+  border-radius: 12px;
+  color: var(--blush);
+  cursor: pointer;
+  text-align: left;
+  font-size: .95rem;
+  transition: all .2s;
+  font-family: var(--font-b);
+}
+.quiz-option:hover { background: rgba(255,45,107,.2); border-color: var(--primary); }
+.quiz-option.correct { background: rgba(0,200,100,.2); border-color: #00c864; color: #aaffcc; }
+.quiz-option.wrong   { background: rgba(255,45,107,.25); border-color: var(--primary); }
+
+.quiz-score {
+  text-align: center;
+  padding: 2rem;
+}
+.quiz-score #scoreEmoji { font-size: 4rem; margin-bottom: .5rem; }
+.quiz-score h3 { font-family: var(--font-h); font-size: 1.6rem; color: var(--gold); margin-bottom: .5rem; }
+.quiz-score p { color: var(--pink-lt); margin-bottom: 1.5rem; }
+
+/* ============================================================
+   SECTION 9 — SPIN WHEEL
+   ============================================================ */
+.wheel-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  color: var(--gold);
+  text-shadow: 0 0 10px var(--gold);
+  z-index: 5;
+}
+
+#wheelCanvas {
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(255,45,107,.5), 0 0 80px rgba(255,215,0,.15);
+  display: block;
+}
+
+.spin-result {
+  font-family: var(--font-h);
+  font-size: 1.4rem;
+  color: var(--gold);
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  backdrop-filter: blur(12px);
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  margin-top: 1rem;
+  box-shadow: var(--shadow);
+  animation: popIn .4s cubic-bezier(.17,.67,.3,1.2);
+}
+@keyframes popIn {
+  from { transform: scale(.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ============================================================
+   SECTION 10 — SCRATCH CARD
+   ============================================================ */
+.scratch-wrapper {
+  position: relative;
+  width: 300px;
+  height: 150px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.scratch-reveal {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--bg2) 0%, #3d0026 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--blush);
+  font-size: 1rem;
+  line-height: 1.6;
+  padding: 1rem;
+  z-index: 0;
+}
+
+.scratch-reveal strong { color: var(--gold); }
+
+#scratchCanvas {
+  position: relative;
+  z-index: 1;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* ============================================================
+   SECTION 11 — COUNTDOWN
+   ============================================================ */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 420px;
+  margin: 1.5rem auto;
+}
+
+@media (min-width: 500px) {
+  .countdown-grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+.countdown-unit {
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: .8rem .4rem;
+  text-align: center;
+}
+
+.countdown-unit span {
+  display: block;
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-family: var(--font-h);
+  color: var(--gold);
+  line-height: 1;
+}
+
+.countdown-unit label { font-size: .65rem; color: var(--pink-lt); letter-spacing: 1px; text-transform: uppercase; }
+
+.countdown-msg {
+  color: var(--pink-lt);
+  font-style: italic;
+  font-size: .95rem;
+  margin-top: .5rem;
+}
+
+/* ============================================================
+   SECTION 12 — VIDEO
+   ============================================================ */
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+}
+
+@media (min-width: 600px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.video-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-b);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.video-embed {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+}
+
+.video-embed iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: 0;
+}
+
+.video-caption {
+  padding: .8rem 1rem;
+  font-size: .9rem;
+  color: var(--pink-lt);
+  font-style: italic;
+}
+
+/* ============================================================
+   SECTION 13 — GIFT BOX
+   ============================================================ */
+.gift-box-wrap {
+  cursor: pointer;
+  display: inline-block;
+  margin: 1.5rem auto;
+  transition: transform .3s;
+}
+.gift-box-wrap:hover { transform: scale(1.05); }
+
+.gift-box {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+}
+
+.gift-lid {
+  position: absolute;
+  top: -28px; left: -8px; right: -8px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--primary), #8b0045);
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 -4px 20px rgba(255,45,107,.4);
+  transform-origin: bottom center;
+  transition: transform .6s cubic-bezier(.4,0,.2,1);
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  width: 16px; height: 100%;
+  background: var(--gold);
+  border-radius: 4px;
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+  height: 16px; width: 100%;
+  background: var(--gold);
+  border-radius: 4px;
+}
+
+.gift-bow { position: relative; z-index: 2; font-size: 1.6rem; }
+
+.gift-base {
+  position: absolute;
+  top: 22px; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(160deg, #c2006f, #7a0042);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(255,45,107,.4);
+}
+
+.gift-ribbon-base {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  width: 16px; height: 100%;
+  background: var(--gold);
+  border-radius: 4px;
+}
+
+.gift-box-wrap.opened .gift-lid {
+  transform: rotateX(-140deg) translateY(-20px);
+}
+.gift-box-wrap.opened { animation: giftFloat 1s ease forwards; }
+@keyframes giftFloat {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.08) rotate(-3deg); }
+  70%  { transform: scale(1.05) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.gift-message {
+  max-width: 380px;
+  margin: 1rem auto 0;
+  background: var(--glass);
+  border: 1px solid rgba(255,215,0,.3);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  animation: popIn .5s cubic-bezier(.17,.67,.3,1.2);
+}
+
+.gift-msg-inner {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--blush);
+  text-align: center;
+}
+.gift-msg-inner strong { color: var(--gold); }
+
+/* ============================================================
+   SECTION 14 — FIREWORKS
+   ============================================================ */
+#fireworksSection {
+  background: var(--bg);
+  overflow: hidden;
+}
+
+#fireworksCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.fireworks-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.fireworks-title {
+  font-family: var(--font-h);
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  color: var(--gold);
+  text-shadow: 0 0 30px var(--gold), 0 0 60px rgba(255,215,0,.4);
+  margin-bottom: .8rem;
+}
+
+.fireworks-sub {
+  color: var(--pink-lt);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  max-width: 340px;
+}
+
+/* ============================================================
+   SECTION 15 — FINAL
+   ============================================================ */
+#finalPage {
+  background: radial-gradient(ellipse at center, #3d0026 0%, var(--bg) 70%);
+  overflow: hidden;
+}
+
+#finalCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.final-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.ily-text {
+  font-family: var(--font-h);
+  font-size: clamp(2rem, 10vw, 5rem);
+  color: var(--primary);
+  text-shadow: 0 0 40px rgba(255,45,107,.8), 0 0 80px rgba(255,45,107,.4);
+  animation: ilyPulse 2s ease-in-out infinite;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+@keyframes ilyPulse {
+  0%,100% { text-shadow: 0 0 40px rgba(255,45,107,.8), 0 0 80px rgba(255,45,107,.4); transform: scale(1); }
+  50%      { text-shadow: 0 0 60px rgba(255,45,107,1), 0 0 120px rgba(255,45,107,.6); transform: scale(1.04); }
+}
+
+.final-quote {
+  font-family: var(--font-h);
+  font-style: italic;
+  font-size: clamp(.95rem, 2.5vw, 1.2rem);
+  color: var(--blush);
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.7;
+  opacity: .9;
+}
+
+.final-names {
+  font-family: var(--font-h);
+  font-size: 1.1rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+/* ============================================================
+   CONFETTI (generated by JS)
+   ============================================================ */
+.confetti-piece {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}

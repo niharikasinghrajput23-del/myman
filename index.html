@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ CHANGE: Update the title to your boyfriend's name -->
+  <title>A Surprise Just For You, My Love 💖</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ===== AMBIENT PARTICLE CANVAS ===== -->
+<canvas id="particleCanvas"></canvas>
+
+<!-- ===== MUSIC PLAYER ===== -->
+<div id="musicPlayer">
+  <button id="musicToggle" title="Toggle Music">
+    <i class="fas fa-music"></i>
+  </button>
+  <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.5" title="Volume" />
+  <!-- ✏️ CHANGE: Replace this src with your own audio file URL or remove the audio tag -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg" />
+  </audio>
+</div>
+
+<!-- ===========================
+     SECTION 1: WELCOME SCREEN
+     =========================== -->
+<section id="welcomeScreen" class="page active">
+  <div class="welcome-content">
+    <div class="heart-logo">💖</div>
+    <!-- ✏️ CHANGE: Replace with your boyfriend's name -->
+    <h1 class="welcome-title">Hey, My Love</h1>
+    <p class="welcome-subtitle">I made something special<br />just for you…</p>
+    <button class="cta-btn glow-btn" onclick="goToSection('envelopeSection')">
+      Open My Surprise <span>✨</span>
+    </button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 2: ENVELOPE
+     =========================== -->
+<section id="envelopeSection" class="page">
+  <div class="section-center">
+    <p class="section-label">A letter for you…</p>
+    <div id="envelope" onclick="openEnvelope()">
+      <div class="envelope-flap"></div>
+      <div class="envelope-body">
+        <div class="envelope-heart">💌</div>
+      </div>
+    </div>
+    <p class="tap-hint" id="envelopeTip">Tap to open</p>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 3: LOVE LETTER
+     =========================== -->
+<section id="loveLetter" class="page">
+  <div class="letter-paper">
+    <div class="letter-header">💕 My Dearest Love 💕</div>
+    <div id="typedText" class="letter-body"></div>
+    <div class="letter-signature">
+      <!-- ✏️ CHANGE: Replace with your name -->
+      Forever yours, <em>Your Love</em> 🌹
+    </div>
+    <button class="cta-btn" style="margin-top:2rem;" onclick="goToSection('gallerySection')">
+      See Our Memories →
+    </button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 4: PHOTO GALLERY
+     =========================== -->
+<section id="gallerySection" class="page">
+  <div class="section-wrapper">
+    <h2 class="section-title">Our Gallery 📸</h2>
+    <div class="gallery-carousel">
+      <div class="carousel-track" id="carouselTrack">
+        <!--
+          ✏️ CHANGE: Replace each img src with your actual photo URLs.
+          You can add or remove <div class="carousel-slide"> blocks.
+          Host photos on Imgur, Google Drive (direct link), or GitHub.
+        -->
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600" alt="Our Memory 1" />
+          <div class="slide-caption">The day we first smiled ☀️</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=600" alt="Our Memory 2" />
+          <div class="slide-caption">Every moment with you is magic ✨</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1464699908537-0954e50791ee?w=600" alt="Our Memory 3" />
+          <div class="slide-caption">My favourite adventure partner 🌍</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=600" alt="Our Memory 4" />
+          <div class="slide-caption">Always together, always home 🏠</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="Our Memory 5" />
+          <div class="slide-caption">You make my world brighter 🌟</div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+      <div id="carouselDots" class="carousel-dots"></div>
+      <button class="carousel-btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <button class="cta-btn" style="margin-top:2rem;" onclick="goToSection('timelineSection')">Our Story →</button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 5: TIMELINE
+     =========================== -->
+<section id="timelineSection" class="page">
+  <div class="section-wrapper">
+    <h2 class="section-title">Our Story 💫</h2>
+    <div class="timeline">
+      <!--
+        ✏️ CHANGE: Replace the dates, titles and descriptions below with your real memories.
+        Add more <div class="timeline-item"> blocks as needed.
+      -->
+      <div class="timeline-item left" data-aos>
+        <div class="timeline-card">
+          <div class="timeline-date">📅 January 2023</div>
+          <h3>The Day We Met</h3>
+          <p>The universe conspired to bring us together. I knew you were special from the very first hello. 💫</p>
+        </div>
+      </div>
+      <div class="timeline-item right" data-aos>
+        <div class="timeline-card">
+          <div class="timeline-date">📅 February 2023</div>
+          <h3>Our First Date</h3>
+          <p>Nervous hearts, warm smiles, and a coffee that tasted like the beginning of forever. ☕💕</p>
+        </div>
+      </div>
+      <div class="timeline-item left" data-aos>
+        <div class="timeline-card">
+          <div class="timeline-date">📅 June 2023</div>
+          <h3>The Trip We'll Never Forget</h3>
+          <p>Laughter, sunsets, and getting lost together — every wrong turn led to a perfect memory. 🌅</p>
+        </div>
+      </div>
+      <div class="timeline-item right" data-aos>
+        <div class="timeline-card">
+          <div class="timeline-date">📅 December 2023</div>
+          <h3>Our First Anniversary</h3>
+          <p>A whole year of choosing each other, every single day. Here's to forever. 🥂❤️</p>
+        </div>
+      </div>
+      <div class="timeline-item left" data-aos>
+        <div class="timeline-card">
+          <div class="timeline-date">📅 Today ✨</div>
+          <h3>This Moment</h3>
+          <p>You're reading this, and my heart is so full. I love you more than words can ever say. 💖</p>
+        </div>
+      </div>
+    </div>
+    <button class="cta-btn" style="margin-top:2rem;" onclick="goToSection('reasonsSection')">Why I Love You →</button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 6: REASONS I LOVE YOU
+     =========================== -->
+<section id="reasonsSection" class="page">
+  <div class="section-wrapper">
+    <h2 class="section-title">Why I Love You 💝</h2>
+    <p class="section-sub">Tap each card to reveal a reason</p>
+    <div class="reasons-grid" id="reasonsGrid">
+      <!-- Cards generated by JS — ✏️ Edit the `reasons` array in script.js -->
+    </div>
+    <button class="cta-btn" style="margin-top:2rem;" onclick="goToSection('loveMeter')">Check Our Love Meter →</button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 7: LOVE METER
+     =========================== -->
+<section id="loveMeter" class="page">
+  <div class="section-center">
+    <h2 class="section-title">Our Love Meter 💗</h2>
+    <div class="meter-container">
+      <div class="meter-label" id="meterLabel">Calculating love…</div>
+      <div class="meter-bar-wrap">
+        <div class="meter-bar" id="meterBar"></div>
+      </div>
+      <div class="meter-percent" id="meterPercent">0%</div>
+      <div class="meter-emoji" id="meterEmoji"></div>
+    </div>
+    <button class="cta-btn" style="margin-top:2rem;" onclick="startLoveMeter()">Measure Our Love 💞</button>
+    <button class="cta-btn outline-btn" style="margin-top:1rem;" onclick="goToSection('quizSection')">Take the Quiz →</button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 8: QUIZ
+     =========================== -->
+<section id="quizSection" class="page">
+  <div class="section-wrapper">
+    <h2 class="section-title">How Well Do You Know Me? 🎯</h2>
+    <div id="quizContainer">
+      <div id="quizCard" class="quiz-card">
+        <div id="questionNum" class="question-num">Question 1 of 5</div>
+        <div id="questionText" class="question-text"></div>
+        <div id="quizOptions" class="quiz-options"></div>
+      </div>
+      <div id="quizScore" class="quiz-score hidden">
+        <div id="scoreEmoji">🎉</div>
+        <h3 id="scoreTitle"></h3>
+        <p id="scoreText"></p>
+        <button class="cta-btn" onclick="restartQuiz()">Try Again 🔄</button>
+        <button class="cta-btn" style="margin-top:1rem;" onclick="goToSection('spinSection')">Spin the Wheel →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 9: SPIN THE WHEEL
+     =========================== -->
+<section id="spinSection" class="page">
+  <div class="section-center">
+    <h2 class="section-title">Spin for a Treat! 🎡</h2>
+    <div class="wheel-wrapper">
+      <div class="wheel-pointer">▼</div>
+      <canvas id="wheelCanvas" width="320" height="320"></canvas>
+    </div>
+    <button class="cta-btn glow-btn" id="spinBtn" onclick="spinWheel()">Spin! 🎰</button>
+    <div id="spinResult" class="spin-result hidden"></div>
+    <button class="cta-btn outline-btn" style="margin-top:1rem;" onclick="goToSection('scratchSection')">Scratch Card →</button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 10: SCRATCH CARD
+     =========================== -->
+<section id="scratchSection" class="page">
+  <div class="section-center">
+    <h2 class="section-title">Scratch to Reveal 🪙</h2>
+    <p class="section-sub">Use your finger or mouse to scratch!</p>
+    <div class="scratch-wrapper">
+      <canvas id="scratchCanvas" width="300" height="150"></canvas>
+      <div class="scratch-reveal" id="scratchReveal">
+        <!-- ✏️ CHANGE: Edit this message -->
+        🎁 You've unlocked<br/><strong>One Free Cuddle Session</strong><br/>Redeemable anytime! 💖
+      </div>
+    </div>
+    <button class="cta-btn outline-btn" style="margin-top:1.5rem;" onclick="resetScratch()">New Card 🔄</button>
+    <button class="cta-btn" style="margin-top:1rem;" onclick="goToSection('countdownSection')">Our Countdown →</button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 11: COUNTDOWN
+     =========================== -->
+<section id="countdownSection" class="page">
+  <div class="section-center">
+    <h2 class="section-title">Together Since 💞</h2>
+    <!-- ✏️ CHANGE: Replace this date with the day you two met (YYYY-MM-DD) -->
+    <div id="togetherDate" data-date="2023-01-15"></div>
+    <div class="countdown-grid">
+      <div class="countdown-unit"><span id="cdYears">0</span><label>Years</label></div>
+      <div class="countdown-unit"><span id="cdMonths">0</span><label>Months</label></div>
+      <div class="countdown-unit"><span id="cdDays">0</span><label>Days</label></div>
+      <div class="countdown-unit"><span id="cdHours">0</span><label>Hours</label></div>
+      <div class="countdown-unit"><span id="cdMins">0</span><label>Minutes</label></div>
+      <div class="countdown-unit"><span id="cdSecs">0</span><label>Seconds</label></div>
+    </div>
+    <p class="countdown-msg">…and every second has been a blessing. 🥹</p>
+    <button class="cta-btn" style="margin-top:2rem;" onclick="goToSection('videoSection')">Our Video Memories →</button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 12: VIDEO MEMORY
+     =========================== -->
+<section id="videoSection" class="page">
+  <div class="section-wrapper">
+    <h2 class="section-title">Our Video Memories 🎬</h2>
+    <div class="video-grid">
+      <!--
+        ✏️ CHANGE: Replace the YouTube embed src with your own video links.
+        Format: https://www.youtube.com/embed/VIDEO_ID
+        Add or remove <div class="video-card"> blocks as needed.
+      -->
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Our Memory 1" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="video-caption">✏️ Our First Adventure Together</div>
+      </div>
+      <div class="video-card">
+        <div class="video-embed">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Our Memory 2" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="video-caption">✏️ That Night We Laughed All Night</div>
+      </div>
+    </div>
+    <button class="cta-btn" style="margin-top:2rem;" onclick="goToSection('giftSection')">Open Your Gift →</button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 13: SURPRISE GIFT BOX
+     =========================== -->
+<section id="giftSection" class="page">
+  <div class="section-center">
+    <h2 class="section-title">A Gift Just For You 🎁</h2>
+    <div class="gift-box-wrap" id="giftBoxWrap" onclick="openGift()">
+      <div class="gift-box" id="giftBox">
+        <div class="gift-lid" id="giftLid">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-ribbon-h"></div>
+          <div class="gift-bow">🎀</div>
+        </div>
+        <div class="gift-base">
+          <div class="gift-ribbon-base"></div>
+        </div>
+      </div>
+    </div>
+    <div id="giftMessage" class="gift-message hidden">
+      <!-- ✏️ CHANGE: Write your personal gift message here -->
+      <div class="gift-msg-inner">
+        🎀 <strong>Your Gift Is…</strong><br/><br/>
+        A promise to love you a little more every single day,<br/>
+        to be your safe place, your adventure, your forever. 💍✨<br/><br/>
+        <em>— With all my love 💖</em>
+      </div>
+    </div>
+    <button class="cta-btn" style="margin-top:2rem;" onclick="goToSection('fireworksSection')">Grand Finale →</button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 14: FIREWORKS
+     =========================== -->
+<section id="fireworksSection" class="page">
+  <canvas id="fireworksCanvas"></canvas>
+  <div class="fireworks-content">
+    <h2 class="fireworks-title">You are my everything 🌟</h2>
+    <p class="fireworks-sub">Thank you for being the most beautiful part of my life.</p>
+    <button class="cta-btn glow-btn" onclick="goToSection('finalPage')">One Last Thing… 💌</button>
+  </div>
+</section>
+
+<!-- ===========================
+     SECTION 15: FINAL I LOVE YOU PAGE
+     =========================== -->
+<section id="finalPage" class="page">
+  <canvas id="finalCanvas"></canvas>
+  <div class="final-content">
+    <div class="ily-text" id="ilyText">I LOVE YOU ❤️</div>
+    <!-- ✏️ CHANGE: Add a personal romantic quote or message below -->
+    <p class="final-quote">
+      "In all the world, there is no heart for me like yours.<br/>
+      In all the world, there is no love for you like mine."
+    </p>
+    <!-- ✏️ CHANGE: Add your names -->
+    <div class="final-names">Always & Forever — <em>Your Love</em> 💕</div>
+    <button class="cta-btn glow-btn" style="margin-top:2rem;" onclick="replayAll()">
+      Replay From the Beginning 🔄
+    </button>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
